@@ -1,0 +1,10 @@
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  background: linear-gradient(180deg, #f4efe6 0%, #fbfaf6 100%);
+  color: #1f1d1a;
+}
+
+#root {
+  min-height: 100vh;
+}

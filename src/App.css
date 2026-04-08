@@ -1,0 +1,89 @@
+.app-shell {
+  min-height: 100vh;
+}
+
+.eyebrow {
+  letter-spacing: 0.24em;
+  color: #8b5e3c;
+}
+
+.page-title {
+  margin-top: 0.25rem;
+  font-weight: 700;
+}
+
+.page-copy {
+  max-width: 42rem;
+  color: #5f5a54;
+}
+
+.loading-state {
+  min-height: 12rem;
+  display: grid;
+  place-items: center;
+  gap: 0.75rem;
+}
+
+.featured-story {
+  min-height: 24rem;
+  border-radius: 1.5rem;
+  background-color: #2e2a25;
+  background-position: center;
+  background-size: cover;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  box-shadow: 0 18px 48px rgba(28, 24, 20, 0.18);
+}
+
+.featured-content {
+  width: 100%;
+  padding: 2rem;
+  color: #fffaf3;
+}
+
+.featured-title {
+  max-width: 40rem;
+  font-weight: 700;
+}
+
+.featured-copy,
+.featured-date {
+  max-width: 38rem;
+  color: rgba(255, 250, 243, 0.9);
+}
+
+.article-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem;
+}
+
+.article-source {
+  color: #8b5e3c;
+  letter-spacing: 0.18em;
+}
+
+.article-title {
+  font-weight: 700;
+}
+
+.image-fallback {
+  height: 220px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #ece5d8, #d8c7ad);
+  color: #5b5147;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .featured-story {
+    min-height: 20rem;
+  }
+
+  .featured-content {
+    padding: 1.25rem;
+  }
+}
