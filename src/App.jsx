@@ -20,6 +20,7 @@ import './App.css'
 
 const API_KEY = import.meta.env.VITE_NEWS_API_KEY
 const NEWS_ENDPOINT = 'https://newsapi.org/v2/top-headlines'
+const IS_LOCALHOST = window.location.hostname === 'localhost'
 
 function formatPublishedDate(value) {
   if (!value) {
@@ -58,7 +59,7 @@ function App() {
   const [searchTerm, setSearchTerm] = useState('')
 
   useEffect(() => {
-    if (!API_KEY) {
+    if (IS_LOCALHOST && !API_KEY) {
       setError('Add your NewsAPI key to the news-app/.env file and restart the dev server.')
       setLoading(false)
       return
@@ -66,12 +67,18 @@ function App() {
 
     async function loadArticles() {
       try {
-        const response = await axios.get(NEWS_ENDPOINT, {
-          params: {
-            country: 'us',
-            apiKey: API_KEY,
-          },
-        })
+        const response = IS_LOCALHOST
+          ? await axios.get(NEWS_ENDPOINT, {
+              params: {
+                country: 'us',
+                apiKey: API_KEY,
+              },
+            })
+          : await axios.get('/api/news', {
+              params: {
+                country: 'us',
+              },
+            })
 
         const nextArticles = (response.data.articles || []).filter(
           (article) => article.title,
@@ -112,7 +119,9 @@ function App() {
             </Typography>
           </Box>
 
-          {!API_KEY && <Alert severity="warning">Add your API key to news-app/.env, then restart the dev server.</Alert>}
+          {IS_LOCALHOST && !API_KEY ? (
+            <Alert severity="warning">Add your API key to news-app/.env, then restart the dev server.</Alert>
+          ) : null}
 
           {error && <Alert severity="error">{error}</Alert>}
 
